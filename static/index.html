@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; script-src 'self';">
+<title>Pengaduan Internal</title>
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+<div class="container" id="app">
+  <div class="header">
+    <h1>Pengaduan Internal</h1>
+    <p>Laporkan masalah atau saran untuk cabang Anda</p>
+  </div>
+
+  <form id="formPengaduan" novalidate>
+    <div class="form-group">
+      <label for="cabang">Cabang <span class="required">*</span></label>
+      <input type="text" id="cabang" name="cabang" maxlength="100" placeholder="Nama cabang..." required autofocus>
+      <div class="error-text" id="cabangError">Cabang harus diisi</div>
+    </div>
+
+    <div class="form-group">
+      <label for="isi">Isi Pengaduan <span class="required">*</span></label>
+      <textarea id="isi" name="isi_pengaduan" maxlength="5000" placeholder="Jelaskan masalah atau saran Anda..." required></textarea>
+      <div class="error-text" id="isiError">Isi pengaduan harus diisi</div>
+    </div>
+
+    <div class="form-group">
+      <label for="email">Email (opsional)</label>
+      <div class="email-field" id="emailField">
+        <input type="email" id="email" name="email" maxlength="200" placeholder="Email Anda..." autocomplete="email">
+        <span class="detect-badge" id="emailBadge">Auto</span>
+      </div>
+      <div class="help-text" id="emailHelp">Email akan terdeteksi otomatis dari perangkat Anda. Isi manual jika tidak terdeteksi.</div>
+    </div>
+
+    <button type="submit" class="btn" id="btnSubmit">
+      <span class="spinner"></span>
+      <span class="btn-text">Kirim Pengaduan</span>
+    </button>
+  </form>
+</div>
+
+<div class="toast" id="toast" role="alert" aria-live="polite">
+  <button class="toast-close" id="toastClose" aria-label="Tutup">&times;</button>
+  <div class="toast-title" id="toastTitle">Berhasil!</div>
+  <div class="toast-body" id="toastBody">
+    Tiket: <span class="ticket-id" id="ticketId">TKT-000001</span>
+  </div>
+</div>
+
+<script src="/static/app.js"></script>
+</body>
+</html>

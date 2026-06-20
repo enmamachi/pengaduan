@@ -1,0 +1,78 @@
+# PRD: Web Pengaduan Internal
+
+## Overview
+Aplikasi web pengaduan sederhana untuk lingkungan internal (intranet) tanpa autentikasi/login. Data disimpan ke database.
+
+## Requirements
+
+### Functional
+1. **Form pengaduan** dengan field:
+   - Cabang (string, required)
+   - Isi pengaduan (string/textarea, required)
+   - Email pengadu (string, optional - bisa diisi manual atau auto-detect)
+
+2. **Auto-detect email** dari device yang terlogin:
+   - iPhone: Apple ID / iCloud email
+   - Android: Google Account email
+   - PC/Windows: Windows Account / Microsoft Account email
+   - Fallback: input manual jika tidak terdeteksi
+
+3. **Simpan ke database** (SQLite/PostgreSQL/MySQL)
+
+4. **Konfirmasi** setelah submit: tampilkan nomor tiket / ID pengaduan
+
+### Non-Functional
+- No login page, no authentication
+- Internal network only (intranet)
+- Responsive (mobile + desktop)
+- Single page application (SPA) atau server-rendered sederhana
+
+## Tech Stack (Lazy/Minimal)
+- **Backend**: Python (FastAPI) + SQLite (file-based, zero config)
+- **Frontend**: Vanilla HTML + CSS + JS (no framework)
+- **Email detection**: Web API (Credential Management API, Contact Picker API) + fallback input
+
+## Database Schema
+```sql
+CREATE TABLE pengaduan (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    cabang TEXT NOT NULL,
+    isi_pengaduan TEXT NOT NULL,
+    email TEXT,
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    ip_address TEXT,
+    user_agent TEXT
+);
+```
+
+## API Endpoints
+- `POST /api/pengaduan` - Submit pengaduan
+- `GET /api/pengaduan` - List all (admin/internal use)
+
+## Email Detection Strategy (Progressive Enhancement)
+1. Try `navigator.credentials.get()` - Credential Management API
+2. Try `navigator.contacts.select()` - Contact Picker API (Android Chrome)
+3. Try `window.webkit?.messageHandlers` - iOS WKWebView bridge (if wrapped)
+4. Fallback: manual input field with autocomplete="email"
+
+## UI Flow
+1. User buka halaman → form tampil
+2. Email field: prefill jika terdeteksi, else kosong dengan placeholder "akan terdeteksi otomatis / isi manual"
+3. User isi Cabang + Isi Pengaduan
+4. Submit → loading → success toast dengan nomor tiket
+5. Data tersimpan di DB
+
+## Out of Scope
+- User management / roles
+- Email notification
+- Attachment upload
+- Dashboard / analytics
+- Export data
+- Multi-language
+
+## Acceptance Criteria
+- [ ] Form submit berhasil simpan ke DB
+- [ ] Email terdeteksi di minimal di minimal di 1 platform (Android Chrome via Contact Picker)
+- [ ] Validasi client-side + server-side
+- [ ] Responsive di mobile & desktop
+- [ ] Tidak ada halaman login
